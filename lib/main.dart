@@ -1,6 +1,10 @@
+import 'package:desafio_tecnico_bus2/features/core/shared/injector_instances.dart';
+import 'package:desafio_tecnico_bus2/features/randomUser/presentation/views/home_random_user_view.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await InjectorInstances.init();
   runApp(const MainApp());
 }
 
@@ -9,8 +13,6 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
-    );
+    return const MaterialApp(home: HomeRandomUserView());
   }
 }
