@@ -7,6 +7,7 @@ import 'package:desafio_tecnico_bus2/features/randomUser/domain/entities/picture
 import 'package:desafio_tecnico_bus2/features/randomUser/domain/entities/registred_entity.dart';
 
 class UserEntity {
+  final int? localId;
   final String gender;
   final NameEntity name;
   final LocationEntity location;
@@ -33,5 +34,6 @@ class UserEntity {
     required this.id,
     required this.picture,
     required this.nat,
+    this.localId,
   });
 }

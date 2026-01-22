@@ -7,7 +7,7 @@ class LocationEntity {
   final String city;
   final String state;
   final String country;
-  final String postcode;
+  final int postcode;
   final CoordinatesEntity coordinates;
   final TimeZoneEntity timezone;
 
@@ -27,7 +27,7 @@ class LocationEntity {
       city: map['city'],
       state: map['state'],
       country: map['country'],
-      postcode: map['postcode'],
+      postcode: map['postcode'] ?? 0,
       coordinates: CoordinatesEntity.fromMap(map['coordinates']),
       timezone: TimeZoneEntity.fromMap(map['timezone']),
     );

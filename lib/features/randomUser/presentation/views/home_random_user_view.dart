@@ -1,5 +1,6 @@
 import 'package:desafio_tecnico_bus2/features/randomUser/presentation/viewmodels/events/get_all_random_events.dart';
 import 'package:desafio_tecnico_bus2/features/randomUser/presentation/viewmodels/get_all_random_view_model.dart';
+import 'package:desafio_tecnico_bus2/features/randomUser/presentation/views/home_random_user_save_view.dart';
 import 'package:desafio_tecnico_bus2/features/randomUser/presentation/widgets/user_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -43,7 +44,16 @@ class _HomeRandomUserViewState extends State<HomeRandomUserView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Lista de Usuario')),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (ctx) => HomeRandomUserSaveView()),
+          );
+        },
+        child: Image.asset('assets/icons/database.png', width: 24, height: 24),
+      ),
+      appBar: AppBar(title: const Text('Lista de Usuários')),
       body: ValueListenableBuilder(
         valueListenable: _viewModel.state,
         builder: (context, state, _) {
@@ -66,7 +76,7 @@ class _HomeRandomUserViewState extends State<HomeRandomUserView>
               itemBuilder: (context, index) {
                 final user = state.lista[index];
 
-                return UserCard(user: user);
+                return UserCard(user: user, isDetailsSave: false);
               },
             );
           }

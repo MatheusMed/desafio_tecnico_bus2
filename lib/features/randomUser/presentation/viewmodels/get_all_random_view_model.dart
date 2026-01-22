@@ -25,7 +25,9 @@ class GetAllRandomViewModel {
         state.value = SuccessEvent(List.unmodifiable(_users));
       },
       (failure) async {
-        state.value = FailureEvent(failure);
+        if (_users.isEmpty) {
+          state.value = FailureEvent(failure);
+        }
       },
     );
   }

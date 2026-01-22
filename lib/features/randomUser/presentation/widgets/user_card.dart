@@ -5,8 +5,9 @@ import 'package:flutter/material.dart';
 
 class UserCard extends StatelessWidget {
   final UserEntity user;
+  final bool isDetailsSave;
 
-  const UserCard({super.key, required this.user});
+  const UserCard({super.key, required this.user, required this.isDetailsSave});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +16,8 @@ class UserCard extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (ctx) => DetailsRandomUserView(user: user),
+            builder: (ctx) =>
+                DetailsRandomUserView(user: user, isDetailsSave: isDetailsSave),
           ),
         );
       },

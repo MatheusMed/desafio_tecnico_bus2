@@ -10,6 +10,7 @@ import 'package:desafio_tecnico_bus2/features/randomUser/domain/entities/user_en
 extension UserModel on UserEntity {
   static UserEntity fromMap(Map<String, dynamic> map) {
     return UserEntity(
+      localId: map['localId'],
       gender: map['gender'],
       name: NameEntity.fromMap(map['name']),
       location: LocationEntity.fromMap(map['location']),
@@ -27,6 +28,7 @@ extension UserModel on UserEntity {
 
   Map<String, dynamic> toMap() {
     return {
+      'localId': localId,
       'gender': gender,
       'name': name.toMap(),
       'location': location.toMap(),
